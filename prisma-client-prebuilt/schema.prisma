@@ -1,0 +1,261 @@
+generator client {
+  provider      = "prisma-client-js"
+  binaryTargets = ["native", "debian-openssl-1.0.x", "debian-openssl-1.1.x", "debian-openssl-3.0.x", "rhel-openssl-1.0.x", "rhel-openssl-1.1.x", "rhel-openssl-3.0.x"]
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+model Product {
+  id           Int      @id @default(autoincrement())
+  name         String
+  category     String
+  tagline      String?
+  basePrice    Float // Preserved authoritative base/default price
+  unit         String
+  image        String   @db.Text
+  badge        String?
+  comboPrice   Float?
+  comboLabel   String?
+  cakeSizes    String?
+  packetSizes  String?
+  packetPrices Json?
+  isAvailable  Boolean  @default(true)
+  sortOrder    Int      @default(0)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  zonePrices ProductZonePrice[]
+  campaigns  CampaignProduct[]
+}
+
+model PricingZone {
+  id          Int      @id @default(autoincrement())
+  code        String   @unique // e.g. ZONE_1, ZONE_2
+  name        String // e.g. "North Zone (Gujranwala - Islamabad)"
+  description String?  @db.Text
+  isActive    Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  updatedAt   DateTime @updatedAt
+
+  areas  ZoneArea[]
+  prices ProductZonePrice[]
+}
+
+model ZoneArea {
+  id           Int      @id @default(autoincrement())
+  zoneId       Int
+  cityName     String   @unique // e.g. "Gujranwala", "Lahore"
+  districtName String?
+  province     String   @default("Punjab")
+  geometryKey  String? // References GeoJSON feature ID
+  isActive     Boolean  @default(true)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  zone PricingZone @relation(fields: [zoneId], references: [id], onDelete: Cascade)
+
+  @@index([zoneId])
+}
+
+model ProductZonePrice {
+  id             Int      @id @default(autoincrement())
+  productId      Int
+  zoneId         Int
+  sellingPrice   Float
+  compareAtPrice Float?
+  isActive       Boolean  @default(true)
+  createdAt      DateTime @default(now())
+  updatedAt      DateTime @updatedAt
+
+  product Product     @relation(fields: [productId], references: [id], onDelete: Cascade)
+  zone    PricingZone @relation(fields: [zoneId], references: [id], onDelete: Cascade)
+
+  @@unique([productId, zoneId])
+  @@index([zoneId])
+  @@index([productId])
+}
+
+model Order {
+  id            Int      @id @default(autoincrement())
+  customerName  String
+  customerPhone String
+  address       String   @db.Text
+  deliveryCity  String?
+  zoneId        String? // e.g. ZONE_1, ZONE_2
+  totalAmount   Float
+  deliveryFee   Float    @default(200)
+  orderMode     String   @default("Home Delivery")
+  status        String   @default("Pending") // Pending, Confirmed, Delivered
+  items         Json // Items ki poori list (Cart with immutable price snapshot)
+  notes         String?  @db.Text
+  createdAt     DateTime @default(now())
+}
+
+model StoreSettings {
+  id                    Int      @id @default(1)
+  storeName             String   @default("Eminabadi Barfi & Bakers")
+  phone                 String   @default("+92 300 1234567")
+  secondaryPhone        String   @default("+92 321 7654321")
+  whatsappNumber        String   @default("923001234567")
+  email                 String   @default("order@eminabadi.com")
+  address               String   @default("Main G.T. Road, Eminabad Mor Chowk, Gujranwala, Punjab, Pakistan")
+  openingHours          String   @default("Open daily: 7:00 AM - 12:00 AM")
+  facebookUrl           String   @default("https://facebook.com")
+  instagramUrl          String   @default("https://instagram.com")
+  tiktokUrl             String   @default("https://tiktok.com")
+  deliveryFee           Float    @default(200)
+  announcement          String?  @db.Text
+  heroBadge             String?
+  heroTitle             String?
+  heroSubtitle          String?
+  heroProductId         Int?
+  specialties           Json?
+  logoUrl               String?  @db.Text
+  faviconUrl            String?  @db.Text
+  adminPassword         String?
+  fastfoodConfig        Json?
+  prideBgImage          String?  @db.Text
+  heroDescription       String?  @db.Text
+  heroBadge1            String?
+  heroBadge2            String?
+  heroBadge3            String?
+  prideBadge            String?
+  prideTitle            String?
+  prideDescription      String?  @db.Text
+  prideButtonText       String?
+  prideSubtext          String?
+  prideRibbonHeading    String?
+  trustStats            Json?
+  barfiHeroBadge        String?
+  barfiHeroTitle        String?
+  barfiHeroSubtitle     String?
+  barfiHeroDescription  String?  @db.Text
+  barfiHeroImage        String?  @db.Text
+  barfiHeroBgImage      String?  @db.Text
+  barfiSecretBadge      String?
+  barfiSecretTitle      String?
+  sweetsHeroBadge       String?
+  sweetsHeroTitle       String?
+  sweetsHeroSubtitle    String?  @db.Text
+  sweetsHeroBgImage     String?  @db.Text
+  bakeryHeroBadge       String?
+  bakeryHeroTitle       String?
+  bakeryHeroSubtitle    String?
+  bakeryHeroDescription String?  @db.Text
+  bakeryHeroBgImage     String?  @db.Text
+  cakesHeroBadge        String?
+  cakesHeroTitle        String?
+  cakesHeroSubtitle     String?  @db.Text
+  cakesHeroBgImage      String?  @db.Text
+  fastfoodHeroBgImage   String?  @db.Text
+  contactHeroBadge      String?
+  contactHeroTitle      String?
+  contactHeroSubtitle   String?  @db.Text
+  footerDescription     String?  @db.Text
+  footerNavTitle        String?
+  footerDelicaciesTitle String?
+  footerDelicacies      Json?
+  footerStoreTitle      String?
+  categoryOrderMap      Json?
+  mixMithaiPrice        Float?   @default(1400)
+  updatedAt             DateTime @updatedAt
+}
+
+model PushSubscriber {
+  id           String   @id @default(cuid())
+  endpoint     String   @unique @db.VarChar(500)
+  subscription Json
+  zone         String   @default("Zone 1")
+  city         String?
+  userAgent    String?  @db.VarChar(500)
+  createdAt    DateTime @default(now())
+  updatedAt    DateTime @updatedAt
+
+  @@index([zone])
+}
+
+model PushNotification {
+  id              String   @id @default(cuid())
+  title           String
+  message         String?  @db.Text
+  type            String   @default("combo")
+  imageUrl        String?  @db.Text
+  zone            String   @default("all")
+  url             String   @default("/")
+  badgeText       String?  @default("Special Offer")
+  recipientsCount Int      @default(0)
+  failedCount     Int      @default(0)
+  active          Boolean  @default(true)
+  sentAt          DateTime @default(now())
+  createdAt       DateTime @default(now())
+
+  @@index([zone])
+  @@index([active])
+}
+
+model PromotionalCampaign {
+  id                  Int      @id @default(autoincrement())
+  title               String
+  subtitle            String?  @db.Text
+  bannerImage         String?  @db.Text
+  template            String   @default("royal-green-gold")
+  displayLocation     String   @default("popup") // popup | banner | both
+  discountType        String   @default("percentage") // percentage | fixed | none
+  discountValue       Float    @default(0)
+  startDate           DateTime
+  endDate             DateTime
+  timezone            String   @default("Asia/Karachi")
+  ctaText             String   @default("Claim Offer")
+  ctaDestination      String   @default("add_to_cart") // add_to_cart | product_page | category_page | custom_url
+  ctaUrl              String?  @db.Text
+  targetZones         Json?
+  targetCities        Json?
+  priority            Int      @default(1)
+  displayDelaySeconds Int      @default(6)
+  frequencyHours      Int      @default(24)
+  badgeText           String?
+  accentColor         String?
+  isActive            Boolean  @default(true)
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  products  CampaignProduct[]
+  analytics CampaignAnalytics[]
+
+  @@index([isActive, startDate, endDate])
+  @@index([priority])
+}
+
+model CampaignProduct {
+  id         Int @id @default(autoincrement())
+  campaignId Int
+  productId  Int
+  sortOrder  Int @default(0)
+
+  campaign PromotionalCampaign @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+  product  Product             @relation(fields: [productId], references: [id], onDelete: Cascade)
+
+  @@unique([campaignId, productId])
+  @@index([campaignId])
+  @@index([productId])
+}
+
+model CampaignAnalytics {
+  id         Int      @id @default(autoincrement())
+  campaignId Int
+  eventType  String // impression | unique_view | cta_click | add_to_cart | purchase
+  sessionId  String?  @db.VarChar(120)
+  zoneCode   String?  @db.VarChar(50)
+  city       String?  @db.VarChar(100)
+  orderId    Int?
+  revenue    Float?
+  createdAt  DateTime @default(now())
+
+  campaign PromotionalCampaign @relation(fields: [campaignId], references: [id], onDelete: Cascade)
+
+  @@index([campaignId, eventType])
+  @@index([createdAt])
+}

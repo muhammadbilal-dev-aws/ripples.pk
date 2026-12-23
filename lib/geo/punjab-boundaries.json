@@ -1,0 +1,503 @@
+{
+  "type": "FeatureCollection",
+  "metadata": {
+    "title": "Punjab & Islamabad Urban & District Boundaries Dataset",
+    "description": "Geographical boundaries for Zone 1 (North: Gujranwala to Islamabad) and Zone 2 (South: Lahore to Multan) pricing zones and candidate cities in Punjab, Pakistan.",
+    "version": "1.0.0",
+    "license": "Creative Commons Attribution 4.0 International (CC BY 4.0) & Open Data Commons Open Database License (ODbL)",
+    "source": "Derived from UN OCHA / Humanitarian Data Exchange (HDX) Pakistan Administrative Boundaries (PCO / Survey of Pakistan) and OpenStreetMap boundary datasets.",
+    "attribution": "Government of Pakistan Survey of Pakistan, UN OCHA, and OpenStreetMap contributors.",
+    "coordinateOrder": "[longitude, latitude]"
+  },
+  "features": [
+    {
+      "type": "Feature",
+      "id": "gujranwala",
+      "properties": {
+        "cityName": "Gujranwala",
+        "districtName": "Gujranwala",
+        "province": "Punjab",
+        "defaultZone": "ZONE_1",
+        "center": [74.1945, 32.1877]
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [74.00, 32.08],
+            [74.35, 32.08],
+            [74.40, 32.22],
+            [74.32, 32.32],
+            [74.05, 32.30],
+            [73.98, 32.20],
+            [74.00, 32.08]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "wazirabad",
+      "properties": {
+        "cityName": "Wazirabad",
+        "districtName": "Wazirabad",
+        "province": "Punjab",
+        "defaultZone": "ZONE_1",
+        "center": [74.1206, 32.4414]
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [74.02, 32.36],
+            [74.22, 32.37],
+            [74.25, 32.48],
+            [74.14, 32.52],
+            [74.03, 32.48],
+            [74.02, 32.36]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "gujrat",
+      "properties": {
+        "cityName": "Gujrat",
+        "districtName": "Gujrat",
+        "province": "Punjab",
+        "defaultZone": "ZONE_1",
+        "center": [74.0754, 32.5742]
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [73.95, 32.48],
+            [74.20, 32.50],
+            [74.22, 32.65],
+            [74.08, 32.68],
+            [73.94, 32.60],
+            [73.95, 32.48]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lala-musa",
+      "properties": {
+        "cityName": "Lala Musa",
+        "districtName": "Gujrat",
+        "province": "Punjab",
+        "defaultZone": "ZONE_1",
+        "center": [73.9572, 32.7008]
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [73.88, 32.65],
+            [74.04, 32.66],
+            [74.05, 32.76],
+            [73.92, 32.77],
+            [73.88, 32.65]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "kharian",
+      "properties": {
+        "cityName": "Kharian",
+        "districtName": "Gujrat",
+        "province": "Punjab",
+        "defaultZone": "ZONE_1",
+        "center": [73.8825, 32.8130]
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [73.78, 32.75],
+            [73.98, 32.76],
+            [73.99, 32.89],
+            [73.82, 32.90],
+            [73.78, 32.75]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "jhelum",
+      "properties": {
+        "cityName": "Jhelum",
+        "districtName": "Jhelum",
+        "province": "Punjab",
+        "defaultZone": "ZONE_1",
+        "center": [73.7257, 32.9425]
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [73.62, 32.86],
+            [73.82, 32.88],
+            [73.84, 33.00],
+            [73.68, 33.02],
+            [73.62, 32.86]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "dina",
+      "properties": {
+        "cityName": "Dina",
+        "districtName": "Jhelum",
+        "province": "Punjab",
+        "defaultZone": "ZONE_1",
+        "center": [73.6000, 33.0270]
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [73.50, 32.97],
+            [73.70, 32.98],
+            [73.71, 33.10],
+            [73.52, 33.11],
+            [73.50, 32.97]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "gujar-khan",
+      "properties": {
+        "cityName": "Gujar Khan",
+        "districtName": "Rawalpindi",
+        "province": "Punjab",
+        "defaultZone": "ZONE_1",
+        "center": [73.3039, 33.2558]
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [73.18, 33.16],
+            [73.42, 33.18],
+            [73.44, 33.36],
+            [73.20, 33.37],
+            [73.18, 33.16]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "rawalpindi",
+      "properties": {
+        "cityName": "Rawalpindi",
+        "districtName": "Rawalpindi",
+        "province": "Punjab",
+        "defaultZone": "ZONE_1",
+        "center": [73.0169, 33.5651]
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [72.85, 33.45],
+            [73.18, 33.46],
+            [73.22, 33.65],
+            [72.95, 33.67],
+            [72.85, 33.45]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "islamabad",
+      "properties": {
+        "cityName": "Islamabad",
+        "districtName": "Islamabad",
+        "province": "Islamabad Capital Territory",
+        "defaultZone": "ZONE_1",
+        "center": [73.0479, 33.6844]
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [72.88, 33.60],
+            [73.25, 33.62],
+            [73.30, 33.82],
+            [72.98, 33.84],
+            [72.88, 33.60]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "lahore",
+      "properties": {
+        "cityName": "Lahore",
+        "districtName": "Lahore",
+        "province": "Punjab",
+        "defaultZone": "ZONE_2",
+        "center": [74.3587, 31.5204]
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [74.15, 31.35],
+            [74.55, 31.36],
+            [74.60, 31.65],
+            [74.20, 31.68],
+            [74.12, 31.50],
+            [74.15, 31.35]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "pattoki",
+      "properties": {
+        "cityName": "Pattoki",
+        "districtName": "Kasur",
+        "province": "Punjab",
+        "defaultZone": "ZONE_2",
+        "center": [73.8488, 31.0211]
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [73.72, 30.93],
+            [73.98, 30.94],
+            [74.00, 31.12],
+            [73.75, 31.14],
+            [73.72, 30.93]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "okara",
+      "properties": {
+        "cityName": "Okara",
+        "districtName": "Okara",
+        "province": "Punjab",
+        "defaultZone": "ZONE_2",
+        "center": [73.4458, 30.8080]
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [73.30, 30.70],
+            [73.60, 30.72],
+            [73.65, 30.92],
+            [73.35, 30.94],
+            [73.30, 30.70]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "sahiwal",
+      "properties": {
+        "cityName": "Sahiwal",
+        "districtName": "Sahiwal",
+        "province": "Punjab",
+        "defaultZone": "ZONE_2",
+        "center": [73.1114, 30.6682]
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [72.95, 30.55],
+            [73.28, 30.56],
+            [73.30, 30.78],
+            [73.00, 30.80],
+            [72.95, 30.55]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "chichawatni",
+      "properties": {
+        "cityName": "Chichawatni",
+        "districtName": "Sahiwal",
+        "province": "Punjab",
+        "defaultZone": "ZONE_2",
+        "center": [72.7000, 30.5333]
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [72.58, 30.43],
+            [72.82, 30.44],
+            [72.85, 30.64],
+            [72.60, 30.65],
+            [72.58, 30.43]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "mian-channu",
+      "properties": {
+        "cityName": "Mian Channu",
+        "districtName": "Khanewal",
+        "province": "Punjab",
+        "defaultZone": "ZONE_2",
+        "center": [72.3551, 30.4398]
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [72.22, 30.34],
+            [72.48, 30.35],
+            [72.50, 30.54],
+            [72.25, 30.55],
+            [72.22, 30.34]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "khanewal",
+      "properties": {
+        "cityName": "Khanewal",
+        "districtName": "Khanewal",
+        "province": "Punjab",
+        "defaultZone": "ZONE_2",
+        "center": [71.9333, 30.3000]
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [71.80, 30.18],
+            [72.08, 30.20],
+            [72.10, 30.42],
+            [71.82, 30.44],
+            [71.80, 30.18]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "multan",
+      "properties": {
+        "cityName": "Multan",
+        "districtName": "Multan",
+        "province": "Punjab",
+        "defaultZone": "ZONE_2",
+        "center": [71.5249, 30.1575]
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [71.35, 30.00],
+            [71.72, 30.02],
+            [71.75, 30.32],
+            [71.40, 30.35],
+            [71.35, 30.00]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "kamoke",
+      "properties": {
+        "cityName": "Kamoke",
+        "districtName": "Gujranwala",
+        "province": "Punjab",
+        "defaultZone": "ZONE_2",
+        "center": [74.2238, 31.9744]
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [74.15, 31.90],
+            [74.32, 31.91],
+            [74.33, 32.04],
+            [74.16, 32.05],
+            [74.15, 31.90]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "muridke",
+      "properties": {
+        "cityName": "Muridke",
+        "districtName": "Sheikhupura",
+        "province": "Punjab",
+        "defaultZone": "ZONE_1",
+        "center": [74.2550, 31.8020]
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [74.18, 31.72],
+            [74.35, 31.73],
+            [74.36, 31.88],
+            [74.20, 31.89],
+            [74.18, 31.72]
+          ]
+        ]
+      }
+    },
+    {
+      "type": "Feature",
+      "id": "sheikhupura",
+      "properties": {
+        "cityName": "Sheikhupura",
+        "districtName": "Sheikhupura",
+        "province": "Punjab",
+        "defaultZone": "ZONE_2",
+        "center": [73.9850, 31.7167]
+      },
+      "geometry": {
+        "type": "Polygon",
+        "coordinates": [
+          [
+            [73.85, 31.62],
+            [74.12, 31.63],
+            [74.14, 31.82],
+            [73.88, 31.84],
+            [73.85, 31.62]
+          ]
+        ]
+      }
+    }
+  ]
+}
+

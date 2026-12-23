@@ -1,0 +1,105 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@500&family=Montserrat:wght@300;400;500;600;700&family=Tenor+Sans&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --ripple-ivory: #FAF8F5;
+  --ripple-cream: #F3EFE8;
+  --ripple-beige: #E7DFD3;
+  --ripple-bronze: #C59B27;
+  --ripple-espresso: #1F1D1B;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--ripple-ivory);
+  color: var(--ripple-espresso);
+  font-family: 'Montserrat', sans-serif;
+  font-size: 15px;
+  font-weight: 400;
+  line-height: 1.7;
+  letter-spacing: 0.025em;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  -webkit-tap-highlight-color: transparent;
+}
+
+.font-display,
+.font-serif {
+  font-family: 'Tenor Sans', sans-serif;
+  font-weight: 400;
+  line-height: 1.2;
+  letter-spacing: 0em;
+}
+
+.hide-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.hide-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes subtle-fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(14px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: subtle-fade-up 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes mobile-menu-enter {
+  from {
+    opacity: 0.8;
+    transform: translateX(-24px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+.mobile-menu-panel {
+  animation: mobile-menu-enter 240ms ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .mobile-menu-panel,
+  .animate-fade-up {
+    animation: none;
+  }
+}
+
+@layer components {
+  .nav-menu-link {
+    font-family: 'Manrope', Arial, sans-serif;
+    font-size: 13px;
+    font-weight: 500;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    color: #292929;
+    line-height: 1.5;
+    text-decoration: none;
+    transition: color 0.3s ease;
+  }
+
+  .nav-menu-link:hover {
+    color: #A58A42;
+  }
+
+  .admin-input {
+    @apply w-full p-3 bg-gray-50 border border-gray-200 rounded-xl focus:border-ripple-bronze outline-none transition-all;
+  }
+}

@@ -1,0 +1,39 @@
+{
+  "name": "ripples-pk",
+  "version": "0.1.0",
+  "private": true,
+  "scripts": {
+    "dev": "next dev",
+    "build": "node scripts/clean-next.js && next build && node scripts/fix-bundle-paths.js",
+    "start": "next start",
+    "db:generate": "prisma generate",
+    "db:deploy": "prisma migrate deploy",
+    "db:seed": "node prisma/seed.js",
+    "db:status": "prisma migrate status",
+    "package": "powershell -Command \"Get-ChildItem -Path . -Exclude 'node_modules','.next','.git','*.zip','.env','.env.local' | Compress-Archive -DestinationPath 'eminabadi-deploy.zip' -Force\"",
+    "lint": "next lint"
+  },
+  "prisma": {
+    "seed": "node prisma/seed.js"
+  },
+  "engines": {
+    "node": ">=18.17"
+  },
+  "dependencies": {
+    "@prisma/client": "^5.0.0",
+    "axios": "^1.6.0",
+    "cloudinary": "^1.41.0",
+    "lucide-react": "^0.284.0",
+    "next": "14.0.0",
+    "next-auth": "^4.24.0",
+    "react": "^18",
+    "react-dom": "^18",
+    "web-push": "^3.6.7"
+  },
+  "devDependencies": {
+    "autoprefixer": "^10.0.1",
+    "postcss": "^8",
+    "prisma": "^5.0.0",
+    "tailwindcss": "^3.3.0"
+  }
+}
