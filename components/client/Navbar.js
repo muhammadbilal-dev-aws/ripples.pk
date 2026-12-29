@@ -17,13 +17,13 @@ import ProductSearchModal from "./ProductSearchModal";
 
 const desktopNavLinks = [
   { name: "Home", href: "/" },
-  { name: "Shop All", href: "/#featured-products" },
-  { name: "Scented Candles", href: "/#scented-candles" },
-  { name: "Floral Candles", href: "/#collection-products" },
-  { name: "Car Aromatherapy", href: "/#diffusers-oils" },
-  { name: "Reed Diffusers", href: "/#home-fragrance" },
-  { name: "Gift Sets", href: "/#gifts-accessories" },
-  { name: "About Us", href: "/#brand-story" },
+  { name: "Shop All", href: "/shop" },
+  { name: "Scented Candles", href: "/scented-candles" },
+  { name: "Floral Candles", href: "/floral-candles" },
+  { name: "Car Aromatherapy", href: "/car-aromatherapy" },
+  { name: "Reed Diffusers", href: "/reed-diffusers" },
+  { name: "Gift Sets", href: "/gift-sets" },
+  { name: "About Us", href: "/about" },
   { name: "Contact Us", href: "/contact" },
 ];
 

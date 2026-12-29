@@ -96,24 +96,12 @@ export default function SettingsPage() {
       barfiSecretBadge: settings.barfiSecretBadge || "Artisanal Process",
       barfiSecretTitle: settings.barfiSecretTitle || "Our Secret to the Royal Taste",
 
-      sweetsHeroBadge: settings.sweetsHeroBadge || "100% Desi Ghee & Buffalo Khoya",
-      sweetsHeroTitle: settings.sweetsHeroTitle || "Shahi Sweets Collection",
-      sweetsHeroSubtitle: settings.sweetsHeroSubtitle || "Handcrafted every morning with time-tested recipes and the finest ingredients.",
-      sweetsHeroBgImage: settings.sweetsHeroBgImage || "",
-      mixMithaiPrice: settings.mixMithaiPrice ?? 1400,
-
-      bakeryHeroBadge: settings.bakeryHeroBadge || "Heritage Oven & Daily Morning Bake",
-      bakeryHeroTitle: settings.bakeryHeroTitle || "Artisanal Bakery & Royal Confectionery",
-      bakeryHeroSubtitle: settings.bakeryHeroSubtitle || "Freshly Baked with Pure Butter & Desi Ghee",
-      bakeryHeroDescription: settings.bakeryHeroDescription || "From fragrant Nan Khatai baked with cardamom and almonds to rich Belgian chocolate celebration cakes, our bakers bring fresh golden delights from the oven every morning.",
-      bakeryHeroBgImage: settings.bakeryHeroBgImage || "",
-
-      cakesHeroBadge: settings.cakesHeroBadge || "Freshly Baked & Handcrafted Celebration Delights",
-      cakesHeroTitle: settings.cakesHeroTitle || "Royal Cakes & Fresh Pastries",
-      cakesHeroSubtitle: settings.cakesHeroSubtitle || "From rich Belgian dark chocolate cakes to melt-in-mouth cream pastries, freshly baked daily.",
-      cakesHeroBgImage: settings.cakesHeroBgImage || "",
-
-      fastfoodHeroBgImage: settings.fastfoodHeroBgImage || "",
+      shopHeroBgImage: settings.shopHeroBgImage || "",
+      candlesHeroBgImage: settings.candlesHeroBgImage || "",
+      floralHeroBgImage: settings.floralHeroBgImage || "",
+      carHeroBgImage: settings.carHeroBgImage || "",
+      diffusersHeroBgImage: settings.diffusersHeroBgImage || "",
+      giftsHeroBgImage: settings.giftsHeroBgImage || "",
 
       contactHeroBadge: settings.contactHeroBadge || "Helpline & Shadi Orders",
       contactHeroTitle: settings.contactHeroTitle || "Get In Touch",
@@ -1497,153 +1485,103 @@ export default function SettingsPage() {
           </div>
         </fieldset>
 
-        {/* 8. SWEETS PAGE HERO */}
-        <fieldset disabled={!isLoaded || saving} className="border-t border-gray-100 pt-6">
-          <div className="mb-4">
-            <legend className="flex items-center gap-2 font-serif text-xl font-bold text-royal-charcoal">
-              <Sparkles className="text-royal-crimson" size={22} />
-              8. Sweets Page Banner
-            </legend>
-            <p className="mt-1 text-xs text-gray-500">
-              Manage the hero banner image on the /sweets page.
-            </p>
-          </div>
-
-          <div className="space-y-4">
-            <div>
-              <label className="block text-xs font-semibold text-gray-600">
-                Hero Banner Image URL <span className="font-normal text-amber-800 bg-amber-50 px-2 py-0.5 rounded-md border border-amber-200 text-[11px] ml-1.5">Recommended: 1920 × 500 px (Keep logo/text in center)</span>
-                <div className="mt-1.5 flex gap-2">
-                  <input
-                    name="sweetsHeroBgImage"
-                    type="url"
-                    value={form.sweetsHeroBgImage || ""}
-                    onChange={updateField}
-                    placeholder="https://... or upload banner image"
-                    className="flex-1 rounded-xl border border-gray-200 px-3.5 py-2.5 text-sm font-normal text-gray-900 outline-none transition focus:border-royal-crimson"
-                  />
-                  <label
-                    className={`inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-amber-300 bg-amber-50 px-4 py-2.5 text-xs font-semibold text-amber-800 transition hover:bg-amber-100 ${
-                      uploadingHeroBg.sweetsHeroBgImage ? "pointer-events-none opacity-60" : ""
-                    }`}
-                  >
-                    {uploadingHeroBg.sweetsHeroBgImage ? (
-                      <Loader2 className="animate-spin" size={15} />
-                    ) : (
-                      <Upload size={15} />
-                    )}
-                    <span>{uploadingHeroBg.sweetsHeroBgImage ? "Uploading..." : "Upload & Compress"}</span>
-                    <input
-                      type="file"
-                      accept="image/*"
-                      className="hidden"
-                      onChange={(e) => {
-                        const file = e.target.files?.[0];
-                        if (file) handleHeroBgUpload(file, "sweetsHeroBgImage", "Sweets Hero");
-                        e.target.value = "";
-                      }}
-                    />
-                  </label>
-                  {form.sweetsHeroBgImage && (
-                    <button
-                      type="button"
-                      onClick={() => setForm((cur) => ({ ...cur, sweetsHeroBgImage: "" }))}
-                      className="inline-flex items-center justify-center rounded-xl border border-red-200 bg-red-50 px-3 text-red-600 hover:bg-red-100"
-                      title="Remove banner image"
-                    >
-                      <Trash2 size={16} />
-                    </button>
-                  )}
-                </div>
-              </label>
-
-              {form.sweetsHeroBgImage && (
-                <div className="relative mt-2 h-28 w-full max-w-sm overflow-hidden rounded-xl border border-gray-200 bg-gray-50 shadow-inner">
-                  <img
-                    src={form.sweetsHeroBgImage}
-                    alt="Sweets Hero Banner Preview"
-                    className="h-full w-full object-cover"
-                  />
-                </div>
-              )}
-            </div>
-
-            <div className="mt-4 border-t border-gray-100 pt-4">
-              <h4 className="text-xs font-bold uppercase tracking-wider text-royal-crimson">
-                Custom Mix Mithai Box Builder Pricing
-              </h4>
-              <p className="mt-0.5 text-xs text-gray-500">
-                Set the base price (per kg) for the interactive Custom Mix Mithai Box Builder on the /sweets page.
+        {/* 8–13. RIPPLES.PK COLLECTION PAGE BANNERS */}
+        {[
+          {
+            num: 8,
+            key: "shopHeroBgImage",
+            title: "Shop All Page Banner",
+            route: "/shop",
+          },
+          {
+            num: 9,
+            key: "candlesHeroBgImage",
+            title: "Scented Candles Page Banner",
+            route: "/scented-candles",
+          },
+          {
+            num: 10,
+            key: "floralHeroBgImage",
+            title: "Floral Candles Page Banner",
+            route: "/floral-candles",
+          },
+          {
+            num: 11,
+            key: "carHeroBgImage",
+            title: "Car Aromatherapy Page Banner",
+            route: "/car-aromatherapy",
+          },
+          {
+            num: 12,
+            key: "diffusersHeroBgImage",
+            title: "Reed Diffusers Page Banner",
+            route: "/reed-diffusers",
+          },
+          {
+            num: 13,
+            key: "giftsHeroBgImage",
+            title: "Gift Sets Page Banner",
+            route: "/gift-sets",
+          },
+        ].map((banner) => (
+          <fieldset
+            key={banner.key}
+            disabled={!isLoaded || saving}
+            className="border-t border-gray-100 pt-6"
+          >
+            <div className="mb-4">
+              <legend className="flex items-center gap-2 font-serif text-xl font-bold text-royal-charcoal">
+                <Sparkles className="text-royal-crimson" size={20} />
+                {banner.num}. {banner.title}
+              </legend>
+              <p className="mt-1 text-xs text-gray-500">
+                Manage the hero banner image on the {banner.route} page.
               </p>
-              <div className="mt-3 max-w-xs">
-                <label className="block text-xs font-semibold text-gray-600">
-                  Mix Mithai Rate (Rs. / kg)
-                  <input
-                    name="mixMithaiPrice"
-                    type="number"
-                    min="1"
-                    value={form.mixMithaiPrice ?? 1400}
-                    onChange={updateField}
-                    placeholder="1400"
-                    className="mt-1.5 w-full rounded-xl border border-gray-200 px-3.5 py-2.5 text-sm font-normal text-gray-900 outline-none transition focus:border-royal-crimson"
-                  />
-                </label>
-              </div>
             </div>
-          </div>
-        </fieldset>
 
-        {/* 9. BAKERY PAGE HERO */}
-        <fieldset disabled={!isLoaded || saving} className="border-t border-gray-100 pt-6">
-          <div className="mb-4">
-            <legend className="flex items-center gap-2 font-serif text-xl font-bold text-royal-charcoal">
-              <Cake className="text-amber-700" size={22} />
-              9. Bakery Page Banner
-            </legend>
-            <p className="mt-1 text-xs text-gray-500">
-              Manage the hero banner image on the /bakery page.
-            </p>
-          </div>
-
-          <div className="space-y-4">
             <div>
               <label className="block text-xs font-semibold text-gray-600">
-                Hero Banner Image URL <span className="font-normal text-amber-800 bg-amber-50 px-2 py-0.5 rounded-md border border-amber-200 text-[11px] ml-1.5">Recommended: 1920 × 500 px (Keep logo/text in center)</span>
+                Hero Banner Image URL{" "}
+                <span className="font-normal text-amber-800 bg-amber-50 px-2 py-0.5 rounded-md border border-amber-200 text-[11px] ml-1.5">
+                  Recommended: 1920 × 500 px
+                </span>
                 <div className="mt-1.5 flex gap-2">
                   <input
-                    name="bakeryHeroBgImage"
+                    name={banner.key}
                     type="url"
-                    value={form.bakeryHeroBgImage || ""}
+                    value={form[banner.key] || ""}
                     onChange={updateField}
                     placeholder="https://... or upload banner image"
                     className="flex-1 rounded-xl border border-gray-200 px-3.5 py-2.5 text-sm font-normal text-gray-900 outline-none transition focus:border-royal-crimson"
                   />
                   <label
                     className={`inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-amber-300 bg-amber-50 px-4 py-2.5 text-xs font-semibold text-amber-800 transition hover:bg-amber-100 ${
-                      uploadingHeroBg.bakeryHeroBgImage ? "pointer-events-none opacity-60" : ""
+                      uploadingHeroBg[banner.key] ? "pointer-events-none opacity-60" : ""
                     }`}
                   >
-                    {uploadingHeroBg.bakeryHeroBgImage ? (
+                    {uploadingHeroBg[banner.key] ? (
                       <Loader2 className="animate-spin" size={15} />
                     ) : (
                       <Upload size={15} />
                     )}
-                    <span>{uploadingHeroBg.bakeryHeroBgImage ? "Uploading..." : "Upload & Compress"}</span>
+                    <span>
+                      {uploadingHeroBg[banner.key] ? "Uploading..." : "Upload & Compress"}
+                    </span>
                     <input
                       type="file"
                       accept="image/*"
                       className="hidden"
                       onChange={(e) => {
                         const file = e.target.files?.[0];
-                        if (file) handleHeroBgUpload(file, "bakeryHeroBgImage", "Bakery Hero");
+                        if (file) handleHeroBgUpload(file, banner.key, banner.title);
                         e.target.value = "";
                       }}
                     />
                   </label>
-                  {form.bakeryHeroBgImage && (
+                  {form[banner.key] && (
                     <button
                       type="button"
-                      onClick={() => setForm((cur) => ({ ...cur, bakeryHeroBgImage: "" }))}
+                      onClick={() => setForm((cur) => ({ ...cur, [banner.key]: "" }))}
                       className="inline-flex items-center justify-center rounded-xl border border-red-200 bg-red-50 px-3 text-red-600 hover:bg-red-100"
                       title="Remove banner image"
                     >
@@ -1653,169 +1591,25 @@ export default function SettingsPage() {
                 </div>
               </label>
 
-              {form.bakeryHeroBgImage && (
+              {form[banner.key] && (
                 <div className="relative mt-2 h-28 w-full max-w-sm overflow-hidden rounded-xl border border-gray-200 bg-gray-50 shadow-inner">
                   <img
-                    src={form.bakeryHeroBgImage}
-                    alt="Bakery Hero Banner Preview"
+                    src={form[banner.key]}
+                    alt={`${banner.title} Preview`}
                     className="h-full w-full object-cover"
                   />
                 </div>
               )}
             </div>
-          </div>
-        </fieldset>
+          </fieldset>
+        ))}
 
-        {/* 10. CAKE & PASTRY PAGE HERO */}
-        <fieldset disabled={!isLoaded || saving} className="border-t border-gray-100 pt-6">
-          <div className="mb-4">
-            <legend className="flex items-center gap-2 font-serif text-xl font-bold text-royal-charcoal">
-              <Sparkles className="text-amber-500" size={22} />
-              10. Cake &amp; Pastry Page Banner
-            </legend>
-            <p className="mt-1 text-xs text-gray-500">
-              Manage the hero banner image on the /cakes-pastries page.
-            </p>
-          </div>
-
-          <div className="space-y-4">
-            <div>
-              <label className="block text-xs font-semibold text-gray-600">
-                Hero Banner Image URL <span className="font-normal text-amber-800 bg-amber-50 px-2 py-0.5 rounded-md border border-amber-200 text-[11px] ml-1.5">Recommended: 1920 × 500 px (Keep logo/text in center)</span>
-                <div className="mt-1.5 flex gap-2">
-                  <input
-                    name="cakesHeroBgImage"
-                    type="url"
-                    value={form.cakesHeroBgImage || ""}
-                    onChange={updateField}
-                    placeholder="https://... or upload banner image"
-                    className="flex-1 rounded-xl border border-gray-200 px-3.5 py-2.5 text-sm font-normal text-gray-900 outline-none transition focus:border-royal-crimson"
-                  />
-                  <label
-                    className={`inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-amber-300 bg-amber-50 px-4 py-2.5 text-xs font-semibold text-amber-800 transition hover:bg-amber-100 ${
-                      uploadingHeroBg.cakesHeroBgImage ? "pointer-events-none opacity-60" : ""
-                    }`}
-                  >
-                    {uploadingHeroBg.cakesHeroBgImage ? (
-                      <Loader2 className="animate-spin" size={15} />
-                    ) : (
-                      <Upload size={15} />
-                    )}
-                    <span>{uploadingHeroBg.cakesHeroBgImage ? "Uploading..." : "Upload & Compress"}</span>
-                    <input
-                      type="file"
-                      accept="image/*"
-                      className="hidden"
-                      onChange={(e) => {
-                        const file = e.target.files?.[0];
-                        if (file) handleHeroBgUpload(file, "cakesHeroBgImage", "Cake & Pastry Hero");
-                        e.target.value = "";
-                      }}
-                    />
-                  </label>
-                  {form.cakesHeroBgImage && (
-                    <button
-                      type="button"
-                      onClick={() => setForm((cur) => ({ ...cur, cakesHeroBgImage: "" }))}
-                      className="inline-flex items-center justify-center rounded-xl border border-red-200 bg-red-50 px-3 text-red-600 hover:bg-red-100"
-                      title="Remove banner image"
-                    >
-                      <Trash2 size={16} />
-                    </button>
-                  )}
-                </div>
-              </label>
-
-              {form.cakesHeroBgImage && (
-                <div className="relative mt-2 h-28 w-full max-w-sm overflow-hidden rounded-xl border border-gray-200 bg-gray-50 shadow-inner">
-                  <img
-                    src={form.cakesHeroBgImage}
-                    alt="Cake & Pastry Hero Banner Preview"
-                    className="h-full w-full object-cover"
-                  />
-                </div>
-              )}
-            </div>
-          </div>
-        </fieldset>
-
-        {/* 11. FAST FOOD PAGE HERO BANNER */}
-        <fieldset disabled={!isLoaded || saving} className="border-t border-gray-100 pt-6">
-          <div className="mb-4">
-            <legend className="flex items-center gap-2 font-serif text-xl font-bold text-royal-charcoal">
-              <Flame className="text-orange-600" size={22} />
-              11. Fast Food Page Banner
-            </legend>
-            <p className="mt-1 text-xs text-gray-500">
-              Manage the hero banner image for the /fastfood page (you can also configure this under Admin &gt; Manage Fast Food).
-            </p>
-          </div>
-
-          <div>
-            <label className="block text-xs font-semibold text-gray-600">
-              Hero Banner Image URL <span className="font-normal text-amber-800 bg-amber-50 px-2 py-0.5 rounded-md border border-amber-200 text-[11px] ml-1.5">Recommended: 1920 × 500 px (Keep logo/text in center)</span>
-              <div className="mt-1.5 flex gap-2">
-                <input
-                  name="fastfoodHeroBgImage"
-                  type="url"
-                  value={form.fastfoodHeroBgImage || ""}
-                  onChange={updateField}
-                  placeholder="https://... or upload background image"
-                  className="flex-1 rounded-xl border border-gray-200 px-3.5 py-2.5 text-sm font-normal text-gray-900 outline-none transition focus:border-royal-crimson"
-                />
-                <label
-                  className={`inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-amber-300 bg-amber-50 px-4 py-2.5 text-xs font-semibold text-amber-800 transition hover:bg-amber-100 ${
-                    uploadingHeroBg.fastfoodHeroBgImage ? "pointer-events-none opacity-60" : ""
-                  }`}
-                >
-                  {uploadingHeroBg.fastfoodHeroBgImage ? (
-                    <Loader2 className="animate-spin" size={15} />
-                  ) : (
-                    <Upload size={15} />
-                  )}
-                  <span>{uploadingHeroBg.fastfoodHeroBgImage ? "Uploading..." : "Upload & Compress"}</span>
-                  <input
-                    type="file"
-                    accept="image/*"
-                    className="hidden"
-                    onChange={(e) => {
-                      const file = e.target.files?.[0];
-                      if (file) handleHeroBgUpload(file, "fastfoodHeroBgImage", "Fast Food Hero");
-                      e.target.value = "";
-                    }}
-                  />
-                </label>
-                {form.fastfoodHeroBgImage && (
-                  <button
-                    type="button"
-                    onClick={() => setForm((cur) => ({ ...cur, fastfoodHeroBgImage: "" }))}
-                    className="inline-flex items-center justify-center rounded-xl border border-red-200 bg-red-50 px-3 text-red-600 hover:bg-red-100"
-                    title="Remove background image"
-                  >
-                    <Trash2 size={16} />
-                  </button>
-                )}
-              </div>
-            </label>
-
-            {form.fastfoodHeroBgImage && (
-              <div className="relative mt-2 h-28 w-full max-w-sm overflow-hidden rounded-xl border border-gray-200 bg-gray-50 shadow-inner">
-                <img
-                  src={form.fastfoodHeroBgImage}
-                  alt="Fast Food Hero Background Preview"
-                  className="h-full w-full object-cover"
-                />
-              </div>
-            )}
-          </div>
-        </fieldset>
-
-        {/* 12. CONTACT PAGE HERO */}
+        {/* 14. CONTACT PAGE HERO */}
         <fieldset disabled={!isLoaded || saving} className="border-t border-gray-100 pt-6">
           <div className="mb-4">
             <legend className="flex items-center gap-2 font-serif text-xl font-bold text-royal-charcoal">
               <Phone className="text-emerald-600" size={22} />
-              12. Contact Page Hero
+              14. Contact Page Hero
             </legend>
             <p className="mt-1 text-xs text-gray-500">
               Manage the top banner badge, heading, and subtitle on the /contact page.

@@ -13,21 +13,21 @@ import {
 import { useStoreSettings } from "../../context/StoreSettingsContext";
 
 const shopCategories = [
-  { label: "Scented Candles", href: "/#scented-candles" },
-  { label: "Home Fragrance", href: "/#home-fragrance" },
-  { label: "Diffusers & Essential Oils", href: "/#diffusers-oils" },
-  { label: "Personal Fragrance", href: "/#personal-fragrance" },
-  { label: "Lifestyle & Home Decor", href: "/#lifestyle-decor" },
-  { label: "Gifts & Accessories", href: "/#gifts-accessories" },
+  { label: "Shop All", href: "/shop" },
+  { label: "Scented Candles", href: "/scented-candles" },
+  { label: "Floral Candles", href: "/floral-candles" },
+  { label: "Car Aromatherapy", href: "/car-aromatherapy" },
+  { label: "Reed Diffusers", href: "/reed-diffusers" },
+  { label: "Gift Sets", href: "/gift-sets" },
 ];
 
 const quickLinks = [
-  { label: "Our Story", href: "/#brand-story" },
+  { label: "Home", href: "/" },
+  { label: "About Us", href: "/about" },
   { label: "Best Sellers", href: "/#featured-products" },
-  { label: "Customer Reviews", href: "/#testimonials" },
   { label: "Social Gallery", href: "/#social-gallery" },
   { label: "Contact Us", href: "/contact" },
-  { label: "Account / Admin", href: "/login" },
+  { label: "Ripples Portal", href: "/login" },
 ];
 
 const socialLinks = [
