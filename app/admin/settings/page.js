@@ -68,33 +68,25 @@ export default function SettingsPage() {
     setForm({
       ...settings,
       specialties: settings.specialties || DEFAULT_SPECIALTIES,
-      logoUrl: settings.logoUrl || "/images/Logo-02.png",
+      logoUrl: settings.logoUrl || "/images/rippleslogo.png",
       faviconUrl: settings.faviconUrl || "/favicon.ico",
-      prideBgImage: settings.prideBgImage || "https://images.unsplash.com/photo-1599785209707-a456fc1337bb?auto=format&fit=crop&w=1400&q=85",
-      heroDescription: settings.heroDescription || "Prepared under time-honored artisanal recipes using pure condensed buffalo milk, slow-cooked in traditional copper pots, and rich in dry fruit crunch.",
-      heroBadge1: settings.heroBadge1 || "100% Desi Ghee",
-      heroBadge2: settings.heroBadge2 || "Reg# 598092",
-      heroBadge3: settings.heroBadge3 || "Fresh Daily",
-      prideBadge: settings.prideBadge || "Heritage in every crumb",
-      prideTitle: settings.prideTitle || "Welcome to Eminabadi Sweets & Bakers",
-      prideDescription: settings.prideDescription || "Where every sweet and bakery item is crafted to spread celebration and happiness. We take pride in carrying forward the timeless culinary heritage of Eminabad.",
-      prideButtonText: settings.prideButtonText || "Taste the legacy",
-      prideSubtext: settings.prideSubtext || "Made with 100% buffalo khoya",
-      prideRibbonHeading: settings.prideRibbonHeading || "Our Pride, Your Delight",
+      prideBgImage: settings.prideBgImage || "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1000&q=85",
+      heroDescription: settings.heroDescription || "Clean-burning soy & coconut wax blends infused with pure essential oils for an effortless, lingering aroma.",
+      heroBadge1: settings.heroBadge1 || "100% Soy & Botanicals",
+      heroBadge2: settings.heroBadge2 || "Small-Batch Poured",
+      heroBadge3: settings.heroBadge3 || "Nationwide Delivery",
+      prideBadge: settings.prideBadge || "Our Philosophy",
+      prideTitle: settings.prideTitle || "Crafted to Slow Down Time",
+      prideDescription: settings.prideDescription || "Every candle, room mist, and lifestyle object is thoughtfully composed in small batches using clean botanical waxes and fine perfume oils.",
+      prideButtonText: settings.prideButtonText || "Explore Shop All",
+      prideSubtext: settings.prideSubtext || "Clean botanical ingredients",
+      prideRibbonHeading: settings.prideRibbonHeading || "Quiet Luxury",
       trustStats: settings.trustStats && settings.trustStats.length > 0 ? settings.trustStats : [
-        { value: "100%", label: "Pure Desi Ghee", detail: "Zero vegetable fats" },
-        { value: "50+", label: "Years of Tradition", detail: "Generations of master Halwais" },
-        { value: "25k+", label: "Happy Customers", detail: "Across major cities" },
-        { value: "Fresh", label: "Daily Production", detail: "Vacuum seal available" },
+        { value: "100%", label: "Clean Soy & Botanicals", detail: "Phthalate-free perfume oils" },
+        { value: "Small Batch", label: "Hand-Poured Craft", detail: "Slow-cured for rich throw" },
+        { value: "25k+", label: "Happy Homes", detail: "Across major cities" },
+        { value: "Nationwide", label: "Boutique Delivery", detail: "Gift-ready packaging" },
       ],
-      barfiHeroBadge: settings.barfiHeroBadge || "Our Flagship Culinary Pride · Reg# 598092",
-      barfiHeroTitle: settings.barfiHeroTitle || "The Eminabadi Barfi",
-      barfiHeroSubtitle: settings.barfiHeroSubtitle || "Pure Condensed Buffalo Khoya, Simmered in 100% Desi Ghee.",
-      barfiHeroDescription: settings.barfiHeroDescription || "For generations, the authentic recipe of Eminabadi Barfi has stood unmatched. Slow-cooked in traditional pans with handpicked pistachios and cardamom.",
-      barfiHeroImage: settings.barfiHeroImage || "https://images.unsplash.com/photo-1599785209707-a456fc1337bb?auto=format&fit=crop&w=900&q=85",
-      barfiHeroBgImage: settings.barfiHeroBgImage || "",
-      barfiSecretBadge: settings.barfiSecretBadge || "Artisanal Process",
-      barfiSecretTitle: settings.barfiSecretTitle || "Our Secret to the Royal Taste",
 
       shopHeroBgImage: settings.shopHeroBgImage || "",
       candlesHeroBgImage: settings.candlesHeroBgImage || "",
@@ -103,20 +95,20 @@ export default function SettingsPage() {
       diffusersHeroBgImage: settings.diffusersHeroBgImage || "",
       giftsHeroBgImage: settings.giftsHeroBgImage || "",
 
-      contactHeroBadge: settings.contactHeroBadge || "Helpline & Shadi Orders",
+      contactHeroBadge: settings.contactHeroBadge || "Boutique & Concierge",
       contactHeroTitle: settings.contactHeroTitle || "Get In Touch",
-      contactHeroSubtitle: settings.contactHeroSubtitle || "Planning an event or bulk sweet order? Our team is ready to help seven days a week.",
+      contactHeroSubtitle: settings.contactHeroSubtitle || "Planning a bespoke gift order or have a question about our fragrances? Our concierge is here to help.",
 
-      footerDescription: settings.footerDescription || "Eminabadi Barfi is celebrated nationwide for pure buffalo khoya, authentic Desi Ghee aroma, and a golden culinary heritage. Reg # 598092.",
-      footerNavTitle: settings.footerNavTitle || "Quick Navigation",
-      footerDelicaciesTitle: settings.footerDelicaciesTitle || "Top Delicacies",
+      footerDescription: settings.footerDescription || "Curated home fragrances, hand-poured botanical candles, artisan diffusers, and refined lifestyle accessories designed to bring quiet luxury into everyday living.",
+      footerNavTitle: settings.footerNavTitle || "Collections",
+      footerDelicaciesTitle: settings.footerDelicaciesTitle || "Signature Scents",
       footerDelicacies: settings.footerDelicacies && settings.footerDelicacies.length > 0 ? settings.footerDelicacies : [
-        "Special Khoya Barfi",
-        "Pista Malai Barfi",
-        "Shahi Motichoor Laddu",
-        "Desi Ghee Gulab Jamun",
-        "Multani Sohan Halwa",
-        "Dry Fruit Gift Boxes",
+        "Warm Amber & Cedarwood",
+        "White Tea & Fig Leaf",
+        "Neroli Blossom Mist",
+        "Smoked Vetiver Diffuser",
+        "Travertine Candle Tray",
+        "Bespoke Gift Coffrets",
       ],
       footerStoreTitle: settings.footerStoreTitle || "Store & Orders",
     });
@@ -698,7 +690,7 @@ export default function SettingsPage() {
                 name="logoUrl"
                 value={form.logoUrl || ""}
                 onChange={updateField}
-                placeholder="https://eminabadi.com/images/Logo-02.png"
+                placeholder="https://ripples.pk/images/rippleslogo.png"
                 className="mt-3 w-full rounded-xl border border-gray-200 bg-white px-3 py-2 text-xs text-gray-900 outline-none focus:border-royal-crimson"
               />
             </div>
@@ -815,7 +807,7 @@ export default function SettingsPage() {
               <input
                 name="heroBadge"
                 type="text"
-                placeholder="Authentic Shahi Heritage Since 1970"
+                placeholder="New Season • Home Fragrance & Lifestyle"
                 value={form.heroBadge || ""}
                 onChange={updateField}
                 className="mt-1.5 w-full rounded-xl border border-gray-200 px-3.5 py-3 text-sm font-normal text-gray-900 outline-none transition focus:border-royal-crimson"
@@ -827,7 +819,7 @@ export default function SettingsPage() {
               <input
                 name="heroTitle"
                 type="text"
-                placeholder="Legendary Eminabadi Barfi"
+                placeholder="Quiet Luxury for Everyday Sanctuaries"
                 value={form.heroTitle || ""}
                 onChange={updateField}
                 className="mt-1.5 w-full rounded-xl border border-gray-200 px-3.5 py-3 text-sm font-normal text-gray-900 outline-none transition focus:border-royal-crimson"
@@ -839,7 +831,7 @@ export default function SettingsPage() {
               <input
                 name="heroSubtitle"
                 type="text"
-                placeholder="Pure Desi Ghee. Traditional Khoya. Unmatched Royal Flavour."
+                placeholder="Hand-poured botanical candles, artisanal reed diffusers, and timeless home accents."
                 value={form.heroSubtitle || ""}
                 onChange={updateField}
                 className="mt-1.5 w-full rounded-xl border border-gray-200 px-3.5 py-3 text-sm font-normal text-gray-900 outline-none transition focus:border-royal-crimson"
@@ -851,7 +843,7 @@ export default function SettingsPage() {
               <textarea
                 name="heroDescription"
                 rows={2}
-                placeholder="Prepared under time-honored artisanal recipes using pure condensed buffalo milk, slow-cooked in traditional copper pots, and rich in dry fruit crunch."
+                placeholder="Clean-burning soy & coconut wax blends infused with pure essential oils for an effortless, lingering aroma."
                 value={form.heroDescription || ""}
                 onChange={updateField}
                 className="mt-1.5 w-full rounded-xl border border-gray-200 px-3.5 py-3 text-sm font-normal text-gray-900 outline-none transition focus:border-royal-crimson"
@@ -859,11 +851,11 @@ export default function SettingsPage() {
             </label>
 
             <label className="block text-xs font-semibold text-gray-600">
-              Hero Badge 1 (Left Icon)
+              Hero Badge 1 (Left)
               <input
                 name="heroBadge1"
                 type="text"
-                placeholder="100% Desi Ghee"
+                placeholder="100% Soy & Botanicals"
                 value={form.heroBadge1 || ""}
                 onChange={updateField}
                 className="mt-1.5 w-full rounded-xl border border-gray-200 px-3.5 py-3 text-sm font-normal text-gray-900 outline-none transition focus:border-royal-crimson"
@@ -871,11 +863,11 @@ export default function SettingsPage() {
             </label>
 
             <label className="block text-xs font-semibold text-gray-600">
-              Hero Badge 2 (Center Icon)
+              Hero Badge 2 (Center)
               <input
                 name="heroBadge2"
                 type="text"
-                placeholder="Reg# 598092"
+                placeholder="Small-Batch Poured"
                 value={form.heroBadge2 || ""}
                 onChange={updateField}
                 className="mt-1.5 w-full rounded-xl border border-gray-200 px-3.5 py-3 text-sm font-normal text-gray-900 outline-none transition focus:border-royal-crimson"
@@ -883,11 +875,11 @@ export default function SettingsPage() {
             </label>
 
             <label className="block text-xs font-semibold text-gray-600 sm:col-span-2">
-              Hero Badge 3 (Right Icon)
+              Hero Badge 3 (Right)
               <input
                 name="heroBadge3"
                 type="text"
-                placeholder="Fresh Daily"
+                placeholder="Nationwide Delivery"
                 value={form.heroBadge3 || ""}
                 onChange={updateField}
                 className="mt-1.5 w-full rounded-xl border border-gray-200 px-3.5 py-3 text-sm font-normal text-gray-900 outline-none transition focus:border-royal-crimson"
@@ -1079,7 +1071,7 @@ export default function SettingsPage() {
                         type="text"
                         value={cat.title || ""}
                         onChange={(e) => updateSpecialty(idx, "title", e.target.value)}
-                        placeholder="e.g. Royal Sweets & Barfi"
+                        placeholder="e.g. Scented Candles"
                         className="mt-1 w-full rounded-xl border border-gray-200 bg-white px-3 py-2 text-xs text-gray-900 outline-none focus:border-royal-crimson font-bold"
                       />
                     </label>
@@ -1101,7 +1093,7 @@ export default function SettingsPage() {
                         type="text"
                         value={cat.description || ""}
                         onChange={(e) => updateSpecialty(idx, "description", e.target.value)}
-                        placeholder="e.g. Eminabadi Barfi, Kaju Katli, Gulab Jamun..."
+                        placeholder="e.g. Warm Amber, White Tea, Damask Rose..."
                         className="mt-1 w-full rounded-xl border border-gray-200 bg-white px-3 py-2 text-xs text-gray-900 outline-none focus:border-royal-crimson"
                       />
                     </label>
@@ -1123,7 +1115,7 @@ export default function SettingsPage() {
                         type="text"
                         value={cat.button || ""}
                         onChange={(e) => updateSpecialty(idx, "button", e.target.value)}
-                        placeholder="e.g. View Sweets Menu"
+                        placeholder="e.g. Explore Candles"
                         className="mt-1 w-full rounded-xl border border-gray-200 bg-white px-3 py-2 text-xs text-gray-900 outline-none focus:border-royal-crimson"
                       />
                     </label>
@@ -1145,35 +1137,34 @@ export default function SettingsPage() {
           </div>
         </fieldset>
 
-        {/* 5. HOMEPAGE HERITAGE & PRIDE SECTION BACKGROUND */}
+        {/* 5. BRAND STORY & PHILOSOPHY IMAGE */}
         <fieldset disabled={!isLoaded || saving} className="border-t border-gray-100 pt-6">
           <div className="mb-4">
             <legend className="font-serif text-xl font-bold text-royal-charcoal flex items-center gap-2">
               <ImageIcon className="text-royal-crimson" size={22} />
-              &quot;Our Pride, Your Delight&quot; Section Background
+              Brand Story &amp; Philosophy Image
             </legend>
             <p className="text-xs text-gray-500 mt-1">
-              Homepage par jahan <strong>&quot;Our Pride, Your Delight&quot;</strong> aur <strong>&quot;Welcome to Eminabadi Sweets &amp; Bakers&quot;</strong> heading aati hay, uss section ki background image yahan se update karein.
+              Homepage ke Brand Story section aur /about page par dikhne wali editorial image yahan se update karein.
             </p>
           </div>
 
           <div className="rounded-2xl border border-gray-100 bg-gray-50/50 p-5">
             <div className="grid grid-cols-1 gap-6 lg:grid-cols-12 items-center">
-              {/* Preview with dark overlay just like live website */}
               <div className="lg:col-span-5">
                 <div
                   className="relative h-44 w-full overflow-hidden rounded-2xl border-2 border-royal-gold/40 bg-cover bg-center shadow-md flex items-end p-4"
                   style={{
-                    backgroundImage: `url('${form.prideBgImage || "https://images.unsplash.com/photo-1599785209707-a456fc1337bb?auto=format&fit=crop&w=1400&q=85"}')`,
+                    backgroundImage: `url('${form.prideBgImage || "https://images.unsplash.com/photo-1616486338812-3dadae4b4ace?auto=format&fit=crop&w=1000&q=85"}')`,
                   }}
                 >
-                  <div className="absolute inset-0 bg-gradient-to-r from-black/40 to-black/80 rounded-2xl" />
+                  <div className="absolute inset-0 bg-gradient-to-r from-black/40 to-black/75 rounded-2xl" />
                   <div className="relative z-10 text-white">
                     <span className="text-[10px] font-bold uppercase tracking-wider text-royal-goldBright">
                       Live Preview Overlay
                     </span>
-                    <h4 className="font-script text-xl text-royal-goldLight">
-                      Our Pride, Your Delight
+                    <h4 className="font-serif text-xl text-royal-goldLight">
+                      Crafted to Slow Down Time
                     </h4>
                   </div>
                 </div>
@@ -1273,7 +1264,7 @@ export default function SettingsPage() {
                   <input
                     name="prideTitle"
                     type="text"
-                    placeholder="Welcome to Eminabadi Sweets & Bakers"
+                    placeholder="Crafted to Slow Down Time"
                     value={form.prideTitle || ""}
                     onChange={updateField}
                     className="mt-1 w-full rounded-xl border border-gray-200 bg-white px-3 py-2 text-xs text-gray-900 outline-none focus:border-royal-crimson"
@@ -1285,7 +1276,7 @@ export default function SettingsPage() {
                   <textarea
                     name="prideDescription"
                     rows={3}
-                    placeholder="Where every sweet and bakery item is crafted to spread celebration and happiness..."
+                    placeholder="Every candle, room mist, and lifestyle object is thoughtfully composed in small batches..."
                     value={form.prideDescription || ""}
                     onChange={updateField}
                     className="mt-1 w-full rounded-xl border border-gray-200 bg-white px-3 py-2 text-xs text-gray-900 outline-none focus:border-royal-crimson"
@@ -1297,7 +1288,7 @@ export default function SettingsPage() {
                   <input
                     name="prideButtonText"
                     type="text"
-                    placeholder="Taste the legacy"
+                    placeholder="Explore Shop All"
                     value={form.prideButtonText || ""}
                     onChange={updateField}
                     className="mt-1 w-full rounded-xl border border-gray-200 bg-white px-3 py-2 text-xs text-gray-900 outline-none focus:border-royal-crimson"
@@ -1309,7 +1300,7 @@ export default function SettingsPage() {
                   <input
                     name="prideSubtext"
                     type="text"
-                    placeholder="Made with 100% buffalo khoya"
+                    placeholder="Clean botanical ingredients"
                     value={form.prideSubtext || ""}
                     onChange={updateField}
                     className="mt-1 w-full rounded-xl border border-gray-200 bg-white px-3 py-2 text-xs text-gray-900 outline-none focus:border-royal-crimson"
@@ -1328,7 +1319,7 @@ export default function SettingsPage() {
               Homepage Trust &amp; Quality Stats (4 Badges Above Footer)
             </legend>
             <p className="text-xs text-gray-500 mt-1">
-              Homepage par footer se theek pehle aane walay 4 gold &amp; crimson stat cards (100% Desi Ghee, 50+ Years, etc.) ko yahan se customize karein.
+              Homepage aur About page par dikhne wale 4 brand highlight cards (100% Soy &amp; Botanicals, Small-Batch, etc.) yahan se customize karein.
             </p>
           </div>
 
@@ -1358,7 +1349,7 @@ export default function SettingsPage() {
                   <input
                     type="text"
                     value={stat.label || ""}
-                    placeholder="e.g. Pure Desi Ghee"
+                    placeholder="e.g. Clean Soy & Botanicals"
                     onChange={(e) => updateTrustStat(idx, "label", e.target.value)}
                     className="mt-1 w-full rounded-xl border border-gray-200 bg-white px-3 py-1.5 text-xs text-gray-900 outline-none focus:border-royal-crimson font-medium"
                   />
@@ -1369,7 +1360,7 @@ export default function SettingsPage() {
                   <input
                     type="text"
                     value={stat.detail || ""}
-                    placeholder="e.g. Zero vegetable fats"
+                    placeholder="e.g. Phthalate-free perfume oils"
                     onChange={(e) => updateTrustStat(idx, "detail", e.target.value)}
                     className="mt-1 w-full rounded-xl border border-gray-200 bg-white px-3 py-1.5 text-xs text-gray-900 outline-none focus:border-royal-crimson"
                   />
@@ -1379,146 +1370,40 @@ export default function SettingsPage() {
           </div>
         </fieldset>
 
-        {/* 7. EMINABADI BARFI HERO */}
-        <fieldset disabled={!isLoaded || saving} className="border-t border-gray-100 pt-6">
-          <div className="mb-4">
-            <legend className="flex items-center gap-2 font-serif text-xl font-bold text-royal-charcoal">
-              <Award className="text-amber-600" size={22} />
-              7. Eminabadi Barfi Page Banner &amp; Story
-            </legend>
-            <p className="mt-1 text-xs text-gray-500">
-              Manage the hero banner image on the dedicated /barfi page.
-            </p>
-          </div>
-
-          <div className="space-y-4">
-            <div>
-              <label className="block text-xs font-semibold text-gray-600">
-                Hero Banner Image URL <span className="font-normal text-amber-800 bg-amber-50 px-2 py-0.5 rounded-md border border-amber-200 text-[11px] ml-1.5">Recommended: 1920 × 500 px (Keep logo/text in center)</span>
-                <div className="mt-1.5 flex gap-2">
-                  <input
-                    name="barfiHeroBgImage"
-                    type="url"
-                    value={form.barfiHeroBgImage || ""}
-                    onChange={updateField}
-                    placeholder="https://... or upload banner image"
-                    className="flex-1 rounded-xl border border-gray-200 px-3.5 py-2.5 text-sm font-normal text-gray-900 outline-none transition focus:border-royal-crimson"
-                  />
-                  <label
-                    className={`inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-amber-300 bg-amber-50 px-4 py-2.5 text-xs font-semibold text-amber-800 transition hover:bg-amber-100 ${
-                      uploadingHeroBg.barfiHeroBgImage ? "pointer-events-none opacity-60" : ""
-                    }`}
-                  >
-                    {uploadingHeroBg.barfiHeroBgImage ? (
-                      <Loader2 className="animate-spin" size={15} />
-                    ) : (
-                      <Upload size={15} />
-                    )}
-                    <span>{uploadingHeroBg.barfiHeroBgImage ? "Uploading..." : "Upload & Compress"}</span>
-                    <input
-                      type="file"
-                      accept="image/*"
-                      className="hidden"
-                      onChange={(e) => {
-                        const file = e.target.files?.[0];
-                        if (file) handleHeroBgUpload(file, "barfiHeroBgImage", "Barfi Hero");
-                        e.target.value = "";
-                      }}
-                    />
-                  </label>
-                  {form.barfiHeroBgImage && (
-                    <button
-                      type="button"
-                      onClick={() => setForm((cur) => ({ ...cur, barfiHeroBgImage: "" }))}
-                      className="inline-flex items-center justify-center rounded-xl border border-red-200 bg-red-50 px-3 text-red-600 hover:bg-red-100"
-                      title="Remove banner image"
-                    >
-                      <Trash2 size={16} />
-                    </button>
-                  )}
-                </div>
-              </label>
-
-              {form.barfiHeroBgImage && (
-                <div className="relative mt-2 h-28 w-full max-w-sm overflow-hidden rounded-xl border border-gray-200 bg-gray-50 shadow-inner">
-                  <img
-                    src={form.barfiHeroBgImage}
-                    alt="Barfi Hero Banner Preview"
-                    className="h-full w-full object-cover"
-                  />
-                </div>
-              )}
-            </div>
-
-            <div className="mt-4 border-t border-gray-100 pt-4">
-              <h4 className="text-xs font-bold uppercase tracking-wider text-royal-crimson">
-                &quot;Our Secret to the Royal Taste&quot; Section Controls
-              </h4>
-              <p className="mt-0.5 text-xs text-gray-500">
-                This section appears immediately after the Barfi varieties product list.
-              </p>
-              <div className="mt-3 grid gap-4 sm:grid-cols-2">
-                <label className="block text-xs font-semibold text-gray-600">
-                  Section Badge
-                  <input
-                    name="barfiSecretBadge"
-                    type="text"
-                    value={form.barfiSecretBadge || ""}
-                    onChange={updateField}
-                    placeholder="e.g. Artisanal Process"
-                    className="mt-1.5 w-full rounded-xl border border-gray-200 px-3.5 py-2.5 text-sm font-normal text-gray-900 outline-none transition focus:border-royal-crimson"
-                  />
-                </label>
-                <label className="block text-xs font-semibold text-gray-600">
-                  Section Heading / Title
-                  <input
-                    name="barfiSecretTitle"
-                    type="text"
-                    value={form.barfiSecretTitle || ""}
-                    onChange={updateField}
-                    placeholder="e.g. Our Secret to the Royal Taste"
-                    className="mt-1.5 w-full rounded-xl border border-gray-200 px-3.5 py-2.5 text-sm font-normal text-gray-900 outline-none transition focus:border-royal-crimson"
-                  />
-                </label>
-              </div>
-            </div>
-          </div>
-        </fieldset>
-
-        {/* 8–13. RIPPLES.PK COLLECTION PAGE BANNERS */}
+        {/* 7–12. RIPPLES.PK COLLECTION PAGE BANNERS */}
         {[
           {
-            num: 8,
+            num: 7,
             key: "shopHeroBgImage",
             title: "Shop All Page Banner",
             route: "/shop",
           },
           {
-            num: 9,
+            num: 8,
             key: "candlesHeroBgImage",
             title: "Scented Candles Page Banner",
             route: "/scented-candles",
           },
           {
-            num: 10,
+            num: 9,
             key: "floralHeroBgImage",
             title: "Floral Candles Page Banner",
             route: "/floral-candles",
           },
           {
-            num: 11,
+            num: 10,
             key: "carHeroBgImage",
             title: "Car Aromatherapy Page Banner",
             route: "/car-aromatherapy",
           },
           {
-            num: 12,
+            num: 11,
             key: "diffusersHeroBgImage",
             title: "Reed Diffusers Page Banner",
             route: "/reed-diffusers",
           },
           {
-            num: 13,
+            num: 12,
             key: "giftsHeroBgImage",
             title: "Gift Sets Page Banner",
             route: "/gift-sets",
@@ -1609,7 +1494,7 @@ export default function SettingsPage() {
           <div className="mb-4">
             <legend className="flex items-center gap-2 font-serif text-xl font-bold text-royal-charcoal">
               <Phone className="text-emerald-600" size={22} />
-              14. Contact Page Hero
+              13. Contact Page Hero
             </legend>
             <p className="mt-1 text-xs text-gray-500">
               Manage the top banner badge, heading, and subtitle on the /contact page.
@@ -1625,7 +1510,7 @@ export default function SettingsPage() {
                   type="text"
                   value={form.contactHeroBadge || ""}
                   onChange={updateField}
-                  placeholder="e.g. Helpline & Shadi Orders"
+                  placeholder="e.g. Boutique & Concierge"
                   className="mt-1.5 w-full rounded-xl border border-gray-200 px-3.5 py-2.5 text-sm font-normal text-gray-900 outline-none transition focus:border-royal-crimson"
                 />
               </label>
@@ -1677,7 +1562,7 @@ export default function SettingsPage() {
                 rows={3}
                 value={form.footerDescription || ""}
                 onChange={updateField}
-                placeholder="Eminabadi Barfi is celebrated nationwide for pure buffalo khoya..."
+                placeholder="Curated home fragrances, hand-poured botanical candles, artisan diffusers, and refined lifestyle accessories..."
                 className="mt-1.5 w-full rounded-xl border border-gray-200 px-3.5 py-2.5 text-sm font-normal text-gray-900 outline-none transition focus:border-royal-crimson"
               />
             </label>
@@ -1735,7 +1620,7 @@ export default function SettingsPage() {
                     footerDelicacies: e.target.value.split("\n"),
                   }))
                 }
-                placeholder={"Special Khoya Barfi\nPista Malai Barfi\nShahi Motichoor Laddu\nDesi Ghee Gulab Jamun\nMultani Sohan Halwa\nDry Fruit Gift Boxes"}
+                placeholder={"Warm Amber & Cedarwood\nWhite Tea & Fig Leaf\nNeroli Blossom Mist\nSmoked Vetiver Diffuser\nTravertine Candle Tray\nBespoke Gift Coffrets"}
                 className="mt-1.5 w-full rounded-xl border border-gray-200 font-mono text-xs leading-relaxed text-gray-900 outline-none transition focus:border-royal-crimson"
               />
               <span className="mt-1 block text-[11px] text-gray-400">
