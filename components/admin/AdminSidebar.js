@@ -9,7 +9,6 @@ import {
   CheckCircle2,
   LogOut,
   Settings,
-  MapPin,
   Megaphone,
   X,
 } from "lucide-react";
@@ -30,11 +29,6 @@ export default function AdminSidebar({ isOpen = false, onClose = () => {} }) {
       name: "Manage Products",
       icon: <Sparkles size={20} />,
       path: "/admin/products",
-    },
-    {
-      name: "Pricing Zones",
-      icon: <MapPin size={20} />,
-      path: "/admin/zones",
     },
     {
       name: "Promotional Campaigns",

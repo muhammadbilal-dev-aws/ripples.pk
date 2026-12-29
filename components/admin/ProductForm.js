@@ -49,22 +49,8 @@ export default function ProductForm({ fetchProducts, editData, setEditData }) {
   const [formData, setFormData] = useState(emptyProduct);
   const [isCategoryOpen, setIsCategoryOpen] = useState(false);
   const categoryDropdownRef = useRef(null);
-  const [zones, setZones] = useState([]);
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
-
-  useEffect(() => {
-    async function loadZones() {
-      try {
-        const res = await fetch("/api/zones");
-        if (res.ok) {
-          const data = await res.json();
-          if (Array.isArray(data.zones)) setZones(data.zones);
-        }
-      } catch (_) {}
-    }
-    loadZones();
-  }, []);
 
   // Close category dropdown on click outside
   useEffect(() => {
@@ -450,66 +436,6 @@ export default function ProductForm({ fetchProducts, editData, setEditData }) {
                 (u) => u.value.toLowerCase() === String(formData.unit).toLowerCase()
               ) && <option value={formData.unit}>{formData.unit}</option>}
           </select>
-        </div>
-
-        {/* Dynamic Zone Pricing Section */}
-        <div className="col-span-1 md:col-span-2 lg:col-span-3 border-t border-gray-100 pt-3">
-          <div className="flex items-center justify-between mb-2">
-            <label className="block text-[11px] font-bold uppercase tracking-wider text-gray-500">
-              Zone-Specific Pricing (Optional — Blank uses Base Price)
-            </label>
-            <span className="text-[10px] text-gray-400">
-              {zones.length > 0 ? `${zones.length} active zones available` : "Loading zones..."}
-            </span>
-          </div>
-
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
-            {(zones.length > 0
-              ? zones
-              : [
-                  { id: 1, code: "ZONE_1", name: "North Zone (Gujranwala - Islamabad)" },
-                  { id: 2, code: "ZONE_2", name: "South Zone (Lahore - Multan)" },
-                ]
-            ).map((zone, idx) => {
-              const colors = [
-                { border: "border-emerald-200", bg: "bg-emerald-50/50", text: "text-emerald-900" },
-                { border: "border-blue-200", bg: "bg-blue-50/50", text: "text-blue-900" },
-                { border: "border-purple-200", bg: "bg-purple-50/50", text: "text-purple-900" },
-                { border: "border-amber-200", bg: "bg-amber-50/50", text: "text-amber-900" },
-                { border: "border-rose-200", bg: "bg-rose-50/50", text: "text-rose-900" },
-                { border: "border-indigo-200", bg: "bg-indigo-50/50", text: "text-indigo-900" },
-              ];
-              const c = colors[idx % colors.length];
-              const val = formData.zonePrices?.[zone.id] ?? "";
-
-              return (
-                <div key={zone.id} className={`rounded-2xl border ${c.border} ${c.bg} p-3`}>
-                  <label
-                    className={`block text-[11px] font-bold ${c.text} mb-1 truncate`}
-                    title={zone.name}
-                  >
-                    {zone.code}: {zone.name}
-                  </label>
-                  <input
-                    type="number"
-                    placeholder="e.g. 1500 (blank = base price)"
-                    className="admin-input bg-white w-full text-xs"
-                    value={val !== "" && val != null ? String(val) : ""}
-                    onChange={(e) => {
-                      const newVal = e.target.value;
-                      setFormData((prev) => ({
-                        ...prev,
-                        zonePrices: {
-                          ...(prev.zonePrices || {}),
-                          [zone.id]: newVal,
-                        },
-                      }));
-                    }}
-                  />
-                </div>
-              );
-            })}
-          </div>
         </div>
 
         <div className="flex gap-2">

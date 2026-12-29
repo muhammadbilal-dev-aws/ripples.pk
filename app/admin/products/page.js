@@ -20,7 +20,6 @@ function sortProductsByOrder(list, orderIds) {
 
 export default function ManageProducts() {
   const [products, setProducts] = useState([]);
-  const [zones, setZones] = useState([]);
   const [editData, setEditData] = useState(null);
   const [error, setError] = useState("");
   const [loading, setLoading] = useState(true);
@@ -30,16 +29,6 @@ export default function ManageProducts() {
   const [isReordering, setIsReordering] = useState(false);
   const [reorderNotice, setReorderNotice] = useState("");
   const { settings, refreshSettings } = useStoreSettings();
-
-  const fetchZones = async () => {
-    try {
-      const res = await fetch("/api/zones");
-      if (res.ok) {
-        const data = await res.json();
-        if (Array.isArray(data.zones)) setZones(data.zones);
-      }
-    } catch (_) {}
-  };
 
   const fetchProducts = async () => {
     setError("");
@@ -67,7 +56,6 @@ export default function ManageProducts() {
 
   useEffect(() => {
     fetchProducts();
-    fetchZones();
   }, []);
 
   const handleDelete = async (id) => {
@@ -414,11 +402,12 @@ export default function ManageProducts() {
                     <div className="flex flex-wrap gap-1">
                       {(p.category || "").split(",").map((c) => c.trim()).filter(Boolean).map((catKey) => {
                         const labels = {
-                          barfi: "Barfi",
-                          sweets: "Sweets",
-                          bakery: "Bakery",
-                          "cakes-pastries": "Cake & Pastry",
-                          fastfood: "Fast Food",
+                          "scented-candles": "Scented Candles",
+                          "home-fragrance": "Home Fragrance",
+                          "diffusers-oils": "Diffusers & Oils",
+                          "personal-fragrance": "Personal Fragrance",
+                          "lifestyle-decor": "Lifestyle & Decor",
+                          "gifts-accessories": "Gifts & Accessories",
                         };
                         return (
                           <span
@@ -435,44 +424,6 @@ export default function ManageProducts() {
                     <div className="text-gray-900">
                       Rs. {p.originalBasePrice ?? p.basePrice}{" "}
                       <span className="text-[10px] text-gray-400">/{p.unit}</span>
-                    </div>
-                    <div className="flex flex-wrap gap-1 mt-1.5 font-normal">
-                      {(zones.length > 0
-                        ? zones
-                        : [
-                            { id: 1, code: "ZONE_1", name: "North Zone" },
-                            { id: 2, code: "ZONE_2", name: "South Zone" },
-                          ]
-                      ).map((z, idx) => {
-                        const price =
-                          p.zonePriceMap?.[z.id] ??
-                          p.zonePriceMap?.[z.code] ??
-                          (z.code === "ZONE_1" || z.id === 1
-                            ? p.zone1Price
-                            : z.code === "ZONE_2" || z.id === 2
-                            ? p.zone2Price
-                            : p.basePrice);
-
-                        const badgeColors = [
-                          "text-emerald-800 bg-emerald-50 border-emerald-200",
-                          "text-blue-800 bg-blue-50 border-blue-200",
-                          "text-purple-800 bg-purple-50 border-purple-200",
-                          "text-amber-800 bg-amber-50 border-amber-200",
-                          "text-rose-800 bg-rose-50 border-rose-200",
-                          "text-indigo-800 bg-indigo-50 border-indigo-200",
-                        ];
-                        const bc = badgeColors[idx % badgeColors.length];
-
-                        return (
-                          <span
-                            key={z.id}
-                            className={`inline-flex items-center gap-1 text-[10px] px-1.5 py-0.5 rounded border ${bc}`}
-                            title={z.name}
-                          >
-                            <span className="font-bold">{z.code}:</span> Rs. {price ?? p.basePrice}
-                          </span>
-                        );
-                      })}
                     </div>
                   </td>
                   <td className="p-5 text-xs">
