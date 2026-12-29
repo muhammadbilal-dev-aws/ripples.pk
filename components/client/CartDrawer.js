@@ -173,7 +173,7 @@ export default function CartDrawer({ isOpen, onClose }) {
               >
                 <div className="flex gap-4">
                   <img
-                    src={item.image || "/images/Logo-02.png"}
+                    src={item.image || "/images/rippleslogo.png"}
                     className="h-16 w-16 rounded-xl object-cover"
                     alt={item.name}
                   />

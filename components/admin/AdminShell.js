@@ -27,7 +27,7 @@ export default function AdminShell({ children }) {
               <Menu size={20} />
             </button>
             <h2 className="font-bold text-gray-500 uppercase text-[11px] sm:text-xs tracking-widest truncate">
-              Eminabadi Admin Portal
+              Ripples Portal
             </h2>
           </div>
           <div className="flex items-center gap-2 sm:gap-3 shrink-0">

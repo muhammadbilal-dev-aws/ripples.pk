@@ -16,7 +16,7 @@ export async function GET(req) {
     const session = await getServerSession(authOptions);
     const isAdmin =
       session?.user?.role === "admin" ||
-      session?.user?.name === "Eminabadi Admin";
+      session?.user?.name === "Ripples Admin";
 
     // Zone code from query or cookie
     const urlZone = req.nextUrl?.searchParams?.get("zone");

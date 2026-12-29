@@ -135,6 +135,36 @@ export function ProductsProvider({ children }) {
     return sortProductsByOrder(list, categoryOrderMap.fastfood);
   }, [products, categoryOrderMap.fastfood]);
 
+  const candlesProducts = useMemo(() => {
+    const list = products.filter((p) => hasCategory(p.category, "scented-candles"));
+    return sortProductsByOrder(list, categoryOrderMap["scented-candles"]);
+  }, [products, categoryOrderMap["scented-candles"]]);
+
+  const homeFragranceProducts = useMemo(() => {
+    const list = products.filter((p) => hasCategory(p.category, "home-fragrance"));
+    return sortProductsByOrder(list, categoryOrderMap["home-fragrance"]);
+  }, [products, categoryOrderMap["home-fragrance"]]);
+
+  const diffusersProducts = useMemo(() => {
+    const list = products.filter((p) => hasCategory(p.category, "diffusers-oils"));
+    return sortProductsByOrder(list, categoryOrderMap["diffusers-oils"]);
+  }, [products, categoryOrderMap["diffusers-oils"]]);
+
+  const personalFragranceProducts = useMemo(() => {
+    const list = products.filter((p) => hasCategory(p.category, "personal-fragrance"));
+    return sortProductsByOrder(list, categoryOrderMap["personal-fragrance"]);
+  }, [products, categoryOrderMap["personal-fragrance"]]);
+
+  const lifestyleDecorProducts = useMemo(() => {
+    const list = products.filter((p) => hasCategory(p.category, "lifestyle-decor"));
+    return sortProductsByOrder(list, categoryOrderMap["lifestyle-decor"]);
+  }, [products, categoryOrderMap["lifestyle-decor"]]);
+
+  const giftsProducts = useMemo(() => {
+    const list = products.filter((p) => hasCategory(p.category, "gifts-accessories"));
+    return sortProductsByOrder(list, categoryOrderMap["gifts-accessories"]);
+  }, [products, categoryOrderMap["gifts-accessories"]]);
+
   const orderedAllProducts = useMemo(() => {
     if (Array.isArray(categoryOrderMap.all) && categoryOrderMap.all.length > 0) {
       return sortProductsByOrder(products, categoryOrderMap.all);
@@ -148,6 +178,12 @@ export function ProductsProvider({ children }) {
         products: orderedAllProducts,
         loading,
         isLoaded,
+        candlesProducts,
+        homeFragranceProducts,
+        diffusersProducts,
+        personalFragranceProducts,
+        lifestyleDecorProducts,
+        giftsProducts,
         barfiProducts,
         sweetsProducts,
         bakeryProducts,

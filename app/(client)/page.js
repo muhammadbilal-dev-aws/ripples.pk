@@ -173,6 +173,12 @@ const SOCIAL_GALLERY = [
 export default function HomePage() {
   const {
     products,
+    candlesProducts,
+    homeFragranceProducts,
+    diffusersProducts,
+    personalFragranceProducts,
+    lifestyleDecorProducts,
+    giftsProducts,
     barfiProducts,
     sweetsProducts,
     bakeryProducts,
@@ -200,6 +206,10 @@ export default function HomePage() {
 
   const featuredProducts = useMemo(() => {
     const combined = [
+      ...(candlesProducts || []),
+      ...(homeFragranceProducts || []),
+      ...(diffusersProducts || []),
+      ...(giftsProducts || []),
       ...(barfiProducts || []),
       ...(sweetsProducts || []),
       ...(bakeryProducts || []),
@@ -214,7 +224,17 @@ export default function HomePage() {
         return true;
       })
       .slice(0, 4);
-  }, [barfiProducts, sweetsProducts, bakeryProducts, cakesProducts, catalogProducts]);
+  }, [
+    candlesProducts,
+    homeFragranceProducts,
+    diffusersProducts,
+    giftsProducts,
+    barfiProducts,
+    sweetsProducts,
+    bakeryProducts,
+    cakesProducts,
+    catalogProducts,
+  ]);
 
   // Separate collection slices (using sample backend products until ripples.pk catalog is uploaded)
   const signatureCollection = useMemo(
@@ -232,11 +252,30 @@ export default function HomePage() {
 
   const filteredTabProducts = useMemo(() => {
     if (activeCollectionTab === "all") return catalogProducts.slice(0, 8);
-    if (activeCollectionTab === "candles") return catalogProducts.slice(0, 4);
-    if (activeCollectionTab === "diffusers") return catalogProducts.slice(2, 6);
-    if (activeCollectionTab === "decor") return catalogProducts.slice(4, 8);
+    if (activeCollectionTab === "candles") {
+      return candlesProducts.length > 0
+        ? candlesProducts.slice(0, 4)
+        : catalogProducts.slice(0, 4);
+    }
+    if (activeCollectionTab === "diffusers") {
+      const diff = [...diffusersProducts, ...homeFragranceProducts];
+      return diff.length > 0 ? diff.slice(0, 4) : catalogProducts.slice(2, 6);
+    }
+    if (activeCollectionTab === "decor") {
+      const decor = [...lifestyleDecorProducts, ...giftsProducts, ...personalFragranceProducts];
+      return decor.length > 0 ? decor.slice(0, 4) : catalogProducts.slice(4, 8);
+    }
     return catalogProducts.slice(0, 4);
-  }, [activeCollectionTab, catalogProducts]);
+  }, [
+    activeCollectionTab,
+    catalogProducts,
+    candlesProducts,
+    diffusersProducts,
+    homeFragranceProducts,
+    lifestyleDecorProducts,
+    giftsProducts,
+    personalFragranceProducts,
+  ]);
 
   function scrollFeatured(direction) {
     if (!sliderRef.current) return;

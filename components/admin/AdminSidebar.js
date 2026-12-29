@@ -4,13 +4,12 @@ import { usePathname } from "next/navigation";
 import { signOut } from "next-auth/react";
 import {
   LayoutDashboard,
-  Cookie,
+  Sparkles,
   ShoppingCart,
   CheckCircle2,
   LogOut,
   Settings,
   MapPin,
-  Flame,
   Megaphone,
   X,
 } from "lucide-react";
@@ -29,13 +28,8 @@ export default function AdminSidebar({ isOpen = false, onClose = () => {} }) {
     { name: "Dashboard", icon: <LayoutDashboard size={20} />, path: "/admin" },
     {
       name: "Manage Products",
-      icon: <Cookie size={20} />,
+      icon: <Sparkles size={20} />,
       path: "/admin/products",
-    },
-    {
-      name: "Manage Fast Food",
-      icon: <Flame size={20} />,
-      path: "/admin/fastfood",
     },
     {
       name: "Pricing Zones",
@@ -89,12 +83,12 @@ export default function AdminSidebar({ isOpen = false, onClose = () => {} }) {
             <X size={20} />
           </button>
           <img
-            src={settings?.logoUrl || "/images/Logo-02.png"}
-            className="h-12 sm:h-14 mx-auto brightness-0 invert"
-            alt="Logo"
+            src={settings?.logoUrl || "/images/rippleslogo.png"}
+            className="h-14 sm:h-16 mx-auto object-contain rounded-lg"
+            alt="ripples.pk"
           />
           <p className="text-[10px] text-royal-gold font-bold uppercase tracking-widest mt-3">
-            Control Panel
+            Ripples Portal
           </p>
         </div>
 

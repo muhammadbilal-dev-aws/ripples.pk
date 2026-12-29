@@ -4,31 +4,34 @@ import { Upload, X, Check, ChevronDown, Layers } from "lucide-react";
 import { compressImage } from "../../lib/image-compressor";
 
 const CATEGORY_OPTIONS = [
-  { id: "barfi", label: "Barfi", page: "Eminabadi Barfi Page" },
-  { id: "sweets", label: "Sweets", page: "Sweets Collection Page" },
-  { id: "bakery", label: "Bakery", page: "Bakery Page" },
-  { id: "cakes-pastries", label: "Cake & Pastry", page: "Cake & Pastry Page" },
-  { id: "fastfood", label: "Fast Food", page: "Fast Food Page" },
+  { id: "scented-candles", label: "Scented Candles", page: "Scented Candles Collection" },
+  { id: "home-fragrance", label: "Home Fragrance", page: "Room Mists & Home Fragrance" },
+  { id: "diffusers-oils", label: "Diffusers & Essential Oils", page: "Diffusers & Aromatherapy" },
+  { id: "personal-fragrance", label: "Personal Fragrance", page: "Personal Care & Mists" },
+  { id: "lifestyle-decor", label: "Lifestyle & Home Decor", page: "Vessels, Trays & Decor" },
+  { id: "gifts-accessories", label: "Gifts & Accessories", page: "Gift Sets & Accessories" },
 ];
 
 const UNIT_OPTIONS = [
-  { value: "kg", label: "kg (Kilogram)" },
+  { value: "Piece", label: "Piece (Single Item)" },
+  { value: "Jar", label: "Jar (Candle)" },
+  { value: "Bottle", label: "Bottle (Diffuser / Mist / Oil)" },
+  { value: "Set", label: "Set (Gift Set / Coffret)" },
+  { value: "Box", label: "Box" },
+  { value: "ml", label: "ml" },
+  { value: "Packet", label: "Packet (Size Variants)" },
   { value: "Pcs", label: "Pcs (Pieces)" },
-  { value: "Grams", label: "Grams" },
-  { value: "Slice", label: "Slice" },
-  { value: "Pound", label: "Pound" },
-  { value: "Packet", label: "Packet" },
 ];
 
 const emptyProduct = {
   name: "",
-  category: "sweets",
-  categories: ["sweets"],
+  category: "scented-candles",
+  categories: ["scented-candles"],
   basePrice: "",
   zonePrices: {},
   zone1Price: "",
   zone2Price: "",
-  unit: "kg",
+  unit: "Piece",
   cakeSizes: "",
   packetSizes: "",
   packetPrices: { Small: "", Medium: "", Large: "" },

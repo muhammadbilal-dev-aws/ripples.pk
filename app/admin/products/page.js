@@ -225,11 +225,12 @@ export default function ManageProducts() {
         <div className="flex flex-wrap gap-2">
           {[
             { id: "all", label: "All Items" },
-            { id: "sweets", label: "Sweets" },
-            { id: "barfi", label: "Barfi" },
-            { id: "bakery", label: "Bakery" },
-            { id: "cakes-pastries", label: "Cake & Pastry" },
-            { id: "fastfood", label: "Fast Food" },
+            { id: "scented-candles", label: "Scented Candles" },
+            { id: "home-fragrance", label: "Home Fragrance" },
+            { id: "diffusers-oils", label: "Diffusers & Oils" },
+            { id: "personal-fragrance", label: "Personal Fragrance" },
+            { id: "lifestyle-decor", label: "Lifestyle & Decor" },
+            { id: "gifts-accessories", label: "Gifts & Accessories" },
           ].map((cat) => (
             <button
               key={cat.id}

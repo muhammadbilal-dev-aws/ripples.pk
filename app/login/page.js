@@ -34,15 +34,15 @@ export default function LoginPage() {
       <div className="max-w-md w-full bg-white p-8 rounded-3xl shadow-2xl border-t-8 border-royal-gold">
         <div className="text-center mb-8">
           <img
-            src={settings?.logoUrl || "/images/Logo-02.png"}
-            alt={settings?.storeName || "Logo"}
+            src={settings?.logoUrl || "/images/rippleslogo.png"}
+            alt={settings?.storeName || "ripples.pk"}
             className="h-20 mx-auto mb-4 object-contain"
           />
           <h2 className="font-serif text-2xl font-bold text-royal-darkRed">
-            Admin Login
+            Ripples Portal
           </h2>
-          <p className="text-gray-500 text-sm italic">
-            {settings?.storeName || "Eminabadi Barfi & Bakers"} Portal
+          <p className="text-gray-500 text-sm">
+            {settings?.storeName || "ripples.pk"} Admin Access
           </p>
         </div>
 

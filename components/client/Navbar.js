@@ -150,7 +150,7 @@ export default function Navbar() {
               aria-label="Home"
             >
               <img
-                src={settings?.logoUrl || "/images/Logo-02.png"}
+                src={settings?.logoUrl || "/images/rippleslogo.png"}
                 alt="ripples.pk"
                 className="h-12 sm:h-14 lg:h-16 w-auto object-contain transition-transform duration-300 group-hover:scale-105"
               />
@@ -250,7 +250,7 @@ export default function Navbar() {
                 className="flex items-center gap-2.5"
               >
                 <img
-                  src={settings?.logoUrl || "/images/Logo-02.png"}
+                  src={settings?.logoUrl || "/images/rippleslogo.png"}
                   alt="ripples.pk"
                   className="h-11 w-auto object-contain"
                 />

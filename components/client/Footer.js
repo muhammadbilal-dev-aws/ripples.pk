@@ -106,7 +106,7 @@ export default function Footer() {
           <div className="lg:col-span-4 space-y-5">
             <Link href="/" className="inline-flex items-center gap-3">
               <img
-                src={settings?.logoUrl || "/images/Logo-02.png"}
+                src={settings?.logoUrl || "/images/rippleslogo.png"}
                 alt="ripples.pk"
                 className="h-14 w-auto object-contain brightness-110"
               />

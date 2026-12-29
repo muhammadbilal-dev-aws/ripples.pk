@@ -9,7 +9,7 @@ export default async function AdminLayout({ children }) {
   // Agar login nahi hai, to login page par bhej do
   if (
     session?.user?.role !== "admin" &&
-    session?.user?.name !== "Eminabadi Admin"
+    session?.user?.name !== "Ripples Admin"
   ) {
     redirect("/login");
   }
