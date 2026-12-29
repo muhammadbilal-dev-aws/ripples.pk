@@ -7,50 +7,6 @@ import { saveCustomSettingsToFile } from "../../../lib/store-settings-file";
 
 export const dynamic = "force-dynamic";
 
-let barfiSeeded = false;
-async function seedDefaultKhoyaBarfi() {
-  if (barfiSeeded) return;
-  try {
-    const existing = await prisma.product.findFirst({
-      where: {
-        OR: [
-          { name: "Eminabadi Special Khoya Barfi" },
-          { name: "Eminabadi Special Barfi" },
-        ],
-      },
-    });
-
-    if (!existing) {
-      await prisma.product.create({
-        data: {
-          name: "Eminabadi Special Khoya Barfi",
-          category: "barfi",
-          tagline: "Slow-cooked buffalo milk and Desi Ghee",
-          basePrice: 1400,
-          unit: "kg",
-          image:
-            "https://images.unsplash.com/photo-1599785209707-a456fc1337bb?auto=format&fit=crop&w=900&q=85",
-          badge: "Signature Delicacy",
-          isAvailable: true,
-          sortOrder: 1,
-        },
-      });
-      console.log("> [Auto-Seed] Created Eminabadi Special Khoya Barfi in Product table");
-    } else if (existing.name === "Eminabadi Special Barfi") {
-      await prisma.product.update({
-        where: { id: existing.id },
-        data: {
-          name: "Eminabadi Special Khoya Barfi",
-          badge: existing.badge || "Signature Delicacy",
-        },
-      });
-    }
-    barfiSeeded = true;
-  } catch (err) {
-    console.warn("> [Auto-Seed Check]", err.message);
-  }
-}
-
 const stringFields = [
   "storeName",
   "phone",
@@ -250,6 +206,20 @@ function normalizeSettings(input) {
     }
   }
 
+  // Ripples Collection Page Banners
+  for (const bannerKey of [
+    "shopHeroBgImage",
+    "candlesHeroBgImage",
+    "floralHeroBgImage",
+    "carHeroBgImage",
+    "diffusersHeroBgImage",
+    "giftsHeroBgImage",
+  ]) {
+    if (input[bannerKey] !== undefined) {
+      result[bannerKey] = typeof input[bannerKey] === "string" ? input[bannerKey].trim() : "";
+    }
+  }
+
   // 15. Barfi Page Hero
   if (input.barfiHeroBadge !== undefined) {
     result.barfiHeroBadge = typeof input.barfiHeroBadge === "string" ? input.barfiHeroBadge.trim().slice(0, 150) : DEFAULT_STORE_SETTINGS.barfiHeroBadge;
@@ -392,26 +362,22 @@ async function resolveHeroProduct(heroProductId) {
     try {
       heroProduct = await prisma.product.findFirst({
         where: {
-          OR: [
-            { name: { contains: "Khoya Barfi" } },
-            { name: { contains: "Special Barfi" } },
-            { category: "barfi" },
-          ],
           isAvailable: true,
         },
+        orderBy: { sortOrder: "asc" },
       });
     } catch (_) {}
   }
   if (!heroProduct) {
     heroProduct = {
-      id: "signature-eminabadi-barfi",
-      name: "Eminabadi Special Khoya Barfi",
-      basePrice: 1400,
-      unit: "kg",
-      tagline: "Pure buffalo khoya with cardamom, pistachios, and almonds.",
-      badge: "Signature Delicacy",
+      id: "signature-candle",
+      name: "Warm Amber & Cedarwood Candle",
+      basePrice: 3200,
+      unit: "Jar",
+      tagline: "Hand-poured soy & coconut wax with warm amber resin and atlas cedar.",
+      badge: "Signature",
       image:
-        "https://images.unsplash.com/photo-1599785209707-a456fc1337bb?auto=format&fit=crop&w=900&q=85",
+        "https://images.unsplash.com/photo-1602874801007-bd458bb1b8b6?auto=format&fit=crop&w=900&q=85",
     };
   }
   return heroProduct;
@@ -420,9 +386,6 @@ async function resolveHeroProduct(heroProductId) {
 export async function GET() {
   try {
     await ensureStoreSettingsColumns();
-  } catch (_) {}
-  try {
-    await seedDefaultKhoyaBarfi();
   } catch (_) {}
 
   try {
@@ -439,6 +402,12 @@ export async function GET() {
         faviconUrl: settings.faviconUrl || DEFAULT_STORE_SETTINGS.faviconUrl,
         fastfoodConfig: settings.fastfoodConfig || DEFAULT_STORE_SETTINGS.fastfoodConfig,
         prideBgImage: settings.prideBgImage || DEFAULT_STORE_SETTINGS.prideBgImage,
+        shopHeroBgImage: settings.shopHeroBgImage || "",
+        candlesHeroBgImage: settings.candlesHeroBgImage || "",
+        floralHeroBgImage: settings.floralHeroBgImage || "",
+        carHeroBgImage: settings.carHeroBgImage || "",
+        diffusersHeroBgImage: settings.diffusersHeroBgImage || "",
+        giftsHeroBgImage: settings.giftsHeroBgImage || "",
         barfiHeroBgImage: settings.barfiHeroBgImage || "",
         sweetsHeroBgImage: settings.sweetsHeroBgImage || "",
         bakeryHeroBgImage: settings.bakeryHeroBgImage || "",
@@ -470,9 +439,6 @@ export async function PUT(req) {
   try {
     const res = await ensureStoreSettingsColumns();
     if (res && res.tableName) tableName = res.tableName;
-  } catch (_) {}
-  try {
-    await seedDefaultKhoyaBarfi();
   } catch (_) {}
 
   try {
